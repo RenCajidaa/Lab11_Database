@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ user.display_name }}</h2>
+{% if user.image_filename %}
+    <img src="{{ url_for('static', filename='uploads/' + user.image_filename) }}"
+         alt="Profile picture" width="150" height="150">
+{% else %}
+    <p>No profile picture yet. Use Edit Profile to upload one.</p>
+{% endif %}
+<p>Email: {{ user.email }}</p>
+{% endblock %}
